@@ -1,4 +1,4 @@
-from src.fetch_data_webservice_client import FetchDataWebServiceClient
+from infrastructure.webserviceclient.fetch_data_webservice_client import FetchDataWebServiceClient
 
 
 def fetch_codal_data():
