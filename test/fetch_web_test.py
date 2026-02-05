@@ -10,6 +10,12 @@ from bs4 import BeautifulSoup
 
 url='https://codal.ir/Reports/Decision.aspx?LetterSerial=OOObOOOcJMRfsVA0LB446A8fC2QQQaQQQw%3d%3d'
 response = requests.get(url)
+
+
+def _get_table_values(target_table):
+    pass
+
+
 if __name__=='__main__':
     t = r"D:\PythonProject\chromedriver.exe"
     max_attempts = 3  # تعداد دفعات تلاش مجدد
@@ -46,6 +52,7 @@ if __name__=='__main__':
                   break
           if target_table:
               print("جدول موردنظر پیدا شد:")
+              _get_table_values(target_table)
               print(target_table.prettify())
           else:
               print("جدول با کلیدهای مشخص پیدا نشد!")
@@ -55,6 +62,6 @@ if __name__=='__main__':
             attempt += 1
             print(f"خطا: جدول بارگذاری نشد! تلاش مجدد {attempt}/{max_attempts}")
             driver.refresh()  # صفحه را دوباره بارگذاری کن
-
-        driver.quit()
+        finally:
+            driver.quit()
 

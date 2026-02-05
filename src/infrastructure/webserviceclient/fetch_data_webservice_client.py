@@ -8,12 +8,12 @@ from src.infrastructure.io.toml_file_reading import TomlFileReading
 class FetchDataWebServiceClient:
     def __init__(self):
         toml_file_reading = TomlFileReading()
-        app_config = toml_file_reading.read_file("../application_service.toml")
+        app_config = toml_file_reading.read_file("application_service.toml")
         self.codal_link = app_config["codal_link"]
 
 
 
-    def fetch_codal_webservice_call(self,symbol,year='1403',delay=10):
+    def fetch_codal_webservice_call(self,symbol,delay=10):
         df_list = []
         page = 1
         while True:
@@ -21,15 +21,19 @@ class FetchDataWebServiceClient:
                 "Symbol": symbol,
                 "Audited": "true",
                 "ReportType": "1",
-                "Year": year,
+                #"Year": year,
                 "PageNumber": page,
                 "Mains": "true",
                 "Childs": "false",
-                "NotAudited": "false",
-                "IsNotAudited": "false",
-                "Length": "12"
+                "NotAudited": "true",
+                "IsNotAudited": "true",
+                "Consolidatable": "true",
+                "NotConsolidatable": "true",
+                "Publisher": "false",
+                "FromDate":'1394/01/01'
+                #"Length": "12"
             }
-            response = requests.get(url=self.codal_link.get('url'), params=params, headers={"User-Agent": "Mozilla/5.0"})
+            response = requests.get(url=self.codal_link.get('url'), params=params,timeout=self.codal_link.get("time_out"), headers={"User-Agent": "Mozilla/5.0"})
             response.raise_for_status()
             codal_data = response.json()
             letters = codal_data.get('Letters',[])

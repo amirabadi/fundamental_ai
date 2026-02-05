@@ -1,13 +1,19 @@
-from infrastructure.webserviceclient.fetch_data_webservice_client import FetchDataWebServiceClient
+from src.manager.fetch_data_codal import FetchDataCodal
+from src.manager.arrangement_columnar import ArrangementColumnar
+from src.manager.fetch_info_codal import FetchInfoCodal
 
 
 def fetch_codal_data():
-    fetch=FetchDataWebServiceClient()
+    fetch = FetchDataCodal()
     return fetch.fetch_codal_data()
 
+def fetch_codal_info():
+    fetch = FetchInfoCodal()
+    return fetch.fetch_codal_info()
 
-# Press the green button in the gutter to run the script.
+
 if __name__ == '__main__':
-    data=fetch_codal_data()
-
-    print(data.get("Letters", []))
+   #  data = fetch_codal_data()
+   #  change_data_columnar = ArrangementColumnar()
+   #  change_data_columnar.arrangement_col()
+   data = fetch_codal_info()

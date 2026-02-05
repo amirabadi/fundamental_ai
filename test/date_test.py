@@ -11,3 +11,9 @@ def test_read_toml_file():
     file_read= TomlFileReading()
     tt = file_read.read_file("../application_service.toml")
     print(tt)
+
+def test_or():
+    i=1
+    j=2
+    if i==1 or j==2:
+        print(i)
